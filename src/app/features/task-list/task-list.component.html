@@ -10,6 +10,12 @@
       />
       <button (click)="addTask()">Agregar</button>
     </div>
+    <div>
+      <!-- Aquí mostramos el valor actual -->
+      <p>
+        Tarea que estás escribiendo: <strong>{{ newTask() }}</strong>
+      </p>
+    </div>
   </header>
 
   <ul class="task-list">
