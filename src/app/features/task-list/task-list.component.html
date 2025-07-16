@@ -1,26 +1,36 @@
 <section class="task-container">
   <header class="task-header">
-    <h1>📝 Mis Tareas</h1>
-    <div class="task-input-group">
+    <h1 class="task-title">📝 Mis Tareas</h1>
+
+    <form class="task-input-group" (ngSubmit)="addTask()">
+      <label for="taskInput" class="visually-hidden">Nueva tarea</label>
       <input
+        id="taskInput"
+        name="taskInput"
         type="text"
         [ngModel]="newTask()"
         (ngModelChange)="newTask.set($event)"
         placeholder="Escribe una nueva tarea..."
+        autocomplete="off"
+        required
       />
-      <button (click)="addTask()">Agregar</button>
-    </div>
-    <div>
-      <!-- Aquí mostramos el valor actual -->
-      <p>
-        Tarea que estás escribiendo: <strong>{{ newTask() }}</strong>
-      </p>
-    </div>
+      <button type="submit">Agregar</button>
+    </form>
+
+    <p class="task-preview">
+      Tarea que estás escribiendo: <strong>{{ newTask() }}</strong>
+    </p>
   </header>
 
-  <ul class="task-list">
-    <li *ngFor="let task of tasks()" class="task-item">
-      {{ task }}
-    </li>
-  </ul>
+  <main>
+    <ul class="task-list">
+      <li *ngFor="let task of tasks()" class="task-item">
+        {{ task }}
+      </li>
+    </ul>
+  </main>
+
+  <footer class="task-footer" *ngIf="tasks().length > 0">
+    <p>Total de tareas: <strong>{{ tasks().length }}</strong></p>
+  </footer>
 </section>
