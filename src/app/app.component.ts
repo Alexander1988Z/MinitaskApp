@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
+import { TaskListComponent } from './features/task-list/task-list.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  standalone: true,
+  imports: [TaskListComponent],
+  template: '<app-task-list></app-task-list>',
 })
+
 export class AppComponent {
   title = 'mini-task-app';
 }
