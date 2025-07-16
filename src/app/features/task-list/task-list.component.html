@@ -8,29 +8,30 @@
         id="taskInput"
         name="taskInput"
         type="text"
-        [ngModel]="newTask()"
-        (ngModelChange)="newTask.set($event)"
+        [formControl]="newTaskCtrl"
         placeholder="Escribe una nueva tarea..."
         autocomplete="off"
         required
       />
       <button type="submit">Agregar</button>
     </form>
-
-    <p class="task-preview">
-      Tarea que estás escribiendo: <strong>{{ newTask() }}</strong>
-    </p>
   </header>
 
   <main>
     <ul class="task-list">
-      <li *ngFor="let task of tasks()" class="task-item">
+      @for (task of tasks(); track task) {
+      <li class="task-item">
         {{ task }}
       </li>
+      }
     </ul>
   </main>
 
-  <footer class="task-footer" *ngIf="tasks().length > 0">
-    <p>Total de tareas: <strong>{{ tasks().length }}</strong></p>
+  @if (tasks().length > 0) {
+  <footer class="task-footer">
+    <p>
+      Total de tareas: <strong>{{ tasks().length }}</strong>
+    </p>
   </footer>
+  }
 </section>
