@@ -20,7 +20,7 @@
   <main>
     <ul class="task-list">
       @for (task of tasks(); track task) {
-      <li class="task-item">
+      <li class="task-item" [class.highlight]="task === lastAddedTask()">
         {{ task }}
       </li>
       }

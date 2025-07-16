@@ -21,12 +21,21 @@ export class TaskListComponent {
     validators: [Validators.required],
   });
 
+  // Signal para almacenar la última tarea agregada
+  lastAddedTask = signal<string | null>(null);
+
   // Método para agregar una nueva tarea
   addTask() {
     const task = this.newTaskCtrl.value?.trim();
     if (task) {
-      this.tasks.update((t) => [...t, task]);
+      this.tasks.update((t) => [task, ...t]);
+      this.lastAddedTask.set(task);
       this.newTaskCtrl.reset();
+      // Resetea lastAddedTask después de 2 segundos esto es para mostrar un highlight a la última tarea agregada
+      setTimeout(() => {
+        this.lastAddedTask.set(null);
+      }, 2000);
+
     }
   }
 }
