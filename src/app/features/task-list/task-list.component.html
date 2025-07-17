@@ -20,9 +20,8 @@
   <main>
     <ul class="task-list">
       @for (task of tasks(); track task.id) {
-      <li class="task-item" [class.highlight]="task.id === lastAddedTask()?.id">
+      <li (dblclick)="startEditing(task)" class="task-item" [class.task-item-editing]="task.editing" [class.highlight]="task.id === lastAddedTask()?.id">
         <div class="task-leftgroup">
-
           <label class="checkbox-wrapper">
             <input
               type="checkbox"
@@ -36,27 +35,25 @@
           <input
             class="edit-input"
             type="text"
-            [value]="task.title"
-            (input)="task.title = $any($event.target).value"
-            (keydown.enter)="saveTask(task.id, task.title)"
-            (keydown.escape)="cancelEditing()"
-            (blur)="saveTask(task.id, task.title)"
+            [ngModel]="editBuffer.get(task.id)"
+            (ngModelChange)="editBuffer.set(task.id, $event)"
+            (keydown.enter)="saveTask(task.id)"
+            (keydown.escape)="cancelEditing(task.id)"
+            (blur)="cancelEditing(task.id)"
             autofocus
           />
           } @else {
           <span
             class="task-title"
             [class.completed]="task.completed"
-            (dblclick)="startEditing(task.id)"
+
           >
             {{ task.title }}
           </span>
           }
-
         </div>
 
-        <button class="task-delete" (click)="deleteTask(task.id)">🗑️</button>
-
+        <button class="task-delete" (click)="deleteTask(task.id)" (dblclick)="$event.stopPropagation()">🗑️</button>
       </li>
       }
     </ul>
@@ -67,12 +64,6 @@
     <p>
       Total de tareas: <strong>{{ tasks().length }}</strong>
     </p>
-
-    <pre>
-      <code>
-        {{ tasks() | json }}
-      </code>
-    </pre>
   </footer>
   }
 </section>

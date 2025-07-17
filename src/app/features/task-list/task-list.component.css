@@ -88,6 +88,10 @@
   background-color: #3a3a3a;
 }
 
+.task-item-editing {
+  border: solid 2px #4caf50; /* Resalta la tarea en edición */
+}
+
 .task-leftgroup {
   display: flex;
   align-items: center;
@@ -198,12 +202,16 @@
 }
 
 /***************************** 📦 Estilos para el input de edición de tarea */
+
 .edit-input {
-  background-color: #1e1e1e;
-  color: #fff;
-  border: 1px solid #666;
-  border-radius: 6px;
-  padding: 0.5rem;
-  font-size: 1rem;
+  background: transparent;
+  color: inherit;
+  border: none;
+  outline: none;
+  font: inherit;
   width: 100%;
+  padding: 0;
+  margin: 0;
+  font-size: 1.4rem;
 }
+

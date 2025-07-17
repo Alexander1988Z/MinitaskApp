@@ -27,7 +27,9 @@ export class TaskService {
 
   // Método para eliminar una tarea por ID
   deleteTaskById(taskId: number) {
-    this._tasks.update((current) => current.filter((task) => task.id !== taskId));
+    this._tasks.update((current) =>
+      current.filter((task) => task.id !== taskId)
+    );
   }
 
   // Método para alternar el estado de completado de una tarea
@@ -37,43 +39,37 @@ export class TaskService {
         task.id === taskId ? { ...task, completed: !task.completed } : task
       )
     );
-
-
   }
 
   //************************************************ */
 
-
   // Método para activar el modo edición
-startEditing(taskId: number) {
-  this._tasks.update(tasks =>
-    tasks.map(task =>
-      task.id === taskId ? { ...task, editing: true } : { ...task, editing: false }
-    )
-  );
-}
+  startEditing(taskId: number) {
+    this._tasks.update((tasks) =>
+      tasks.map((task) =>
+        task.id === taskId
+          ? { ...task, editing: true }
+          : { ...task, editing: false }
+      )
+    );
+  }
 
-// Método para guardar el título editado
-saveEditedTitle(taskId: number, newTitle: string) {
-  const trimmed = newTitle.trim();
-  if (!trimmed) return;
+  // Método para guardar el título editado
+  saveEditedTitle(taskId: number, newTitle: string) {
+    const trimmed = newTitle.trim();
+    if (!trimmed) return;
 
-  this._tasks.update(tasks =>
-    tasks.map(task =>
-      task.id === taskId ? { ...task, title: trimmed, editing: false } : task
-    )
-  );
-}
+    this._tasks.update((tasks) =>
+      tasks.map((task) =>
+        task.id === taskId ? { ...task, title: trimmed, editing: false } : task
+      )
+    );
+  }
 
-// Método para cancelar la edición
-cancelEditing() {
-  this._tasks.update(tasks =>
-    tasks.map(task => ({ ...task, editing: false }))
-  );
-}
-
-
-
-
-
+  // Método para cancelar la edición
+  cancelEditing() {
+    this._tasks.update((tasks) =>
+      tasks.map((task) => ({ ...task, editing: false }))
+    );
+  }
 }

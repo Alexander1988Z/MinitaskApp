@@ -55,15 +55,21 @@ export class TaskListComponent {
 
   //******************************************************************** */
 
-  startEditing(taskId: number) {
-    this.taskService.startEditing(taskId);
+  editBuffer = new Map<number, string>();
+
+  startEditing(task: Task) {
+    this.taskService.startEditing(task.id);
+    this.editBuffer.set(task.id, task.title);
   }
 
-  saveTask(taskId: number, newTitle: string) {
+  saveTask(taskId: number) {
+    const newTitle = this.editBuffer.get(taskId) ?? '';
     this.taskService.saveEditedTitle(taskId, newTitle);
+    this.editBuffer.delete(taskId);
   }
 
-  cancelEditing() {
+  cancelEditing(taskId: number) {
     this.taskService.cancelEditing();
+    this.editBuffer.delete(taskId);
   }
 }
