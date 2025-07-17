@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, Validators, FormControl } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
+import { TaskService } from '../../services/task.service';
 
 @Component({
   selector: 'app-task-list',
@@ -12,8 +13,11 @@ import { ReactiveFormsModule } from '@angular/forms';
 })
 export class TaskListComponent {
 
-  // Usando signal para manejar el estado de las tareas e inicializando con un array vacío
-  tasks = signal<string[]>([]);
+  // Inyectar el servicio
+  private readonly taskService = inject(TaskService);
+
+  // Acceder a las tareas desde el servicio
+  tasks = this.taskService.tasks;
 
   // Capturando el valor del input para agregar nuevas tareas
   newTaskCtrl = new FormControl('', {
@@ -25,10 +29,10 @@ export class TaskListComponent {
   lastAddedTask = signal<string | null>(null);
 
   // Método para agregar una nueva tarea
-  addTask() {
+  addTaskToList() {
     const task = this.newTaskCtrl.value?.trim();
     if (task) {
-      this.tasks.update((t) => [task, ...t]);
+      this.taskService.addTask(task);
       this.lastAddedTask.set(task);
       this.newTaskCtrl.reset();
       // Resetea lastAddedTask después de 2 segundos esto es para mostrar un highlight a la última tarea agregada
