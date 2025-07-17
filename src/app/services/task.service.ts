@@ -16,11 +16,12 @@ export class TaskService {
   addTask(title: string) {
     const newTask: Task = {
       id: Date.now(), // Genera un ID único basado en el timestamp
-      title: title.trim(),
+      title,
       completed: false,
       editing: false, // Inicialmente no está en modo edición
     };
 
     this._tasks.update((current) => [newTask, ...current]);
+    return newTask; // Retorna la tarea agregada para poder leer el id y poner efecto visual
   }
 }

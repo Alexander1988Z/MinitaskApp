@@ -13,7 +13,6 @@ import { Task } from '../../models/task.model';
   styleUrls: ['./task-list.component.css'],
 })
 export class TaskListComponent {
-
   // Inyectar el servicio
   private readonly taskService = inject(TaskService);
 
@@ -33,20 +32,14 @@ export class TaskListComponent {
   addTaskToList() {
     const title = this.newTaskCtrl.value?.trim();
     if (title) {
-      this.taskService.addTask(title);
-      const task: Task = {
-        id: Date.now(), // Genera un ID único basado en el timestamp
-        title: title,
-        completed: false,
-        editing: false, // Inicialmente no está en modo edición
-      };
-      this.lastAddedTask.set(task);
+      const newTask = this.taskService.addTask(title); // Llama al método del servicio para agregar la tarea
+      this.lastAddedTask.set(newTask);
       this.newTaskCtrl.reset();
+
       // Resetea lastAddedTask después de 2 segundos esto es para mostrar un highlight a la última tarea agregada
       setTimeout(() => {
         this.lastAddedTask.set(null);
       }, 2000);
-
     }
   }
 }
