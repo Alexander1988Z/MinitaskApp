@@ -50,7 +50,7 @@ export class TaskListComponent {
 
   // Método para marcar una tarea como completada
   toggleTaskCompleted(taskId: number) {
-    this.taskService.toogleCompleted(taskId);
+    this.taskService.toggleCompleted(taskId);
   }
 
   //******************************************************************** */
