@@ -53,4 +53,17 @@ export class TaskListComponent {
     this.taskService.toogleCompleted(taskId);
   }
 
+  //******************************************************************** */
+
+  startEditing(taskId: number) {
+    this.taskService.startEditing(taskId);
+  }
+
+  saveTask(taskId: number, newTitle: string) {
+    this.taskService.saveEditedTitle(taskId, newTitle);
+  }
+
+  cancelEditing() {
+    this.taskService.cancelEditing();
+  }
 }

@@ -21,25 +21,41 @@
     <ul class="task-list">
       @for (task of tasks(); track task.id) {
       <li class="task-item" [class.highlight]="task.id === lastAddedTask()?.id">
-
         <div class="task-leftgroup">
 
-        <label class="checkbox-wrapper">
+          <label class="checkbox-wrapper">
+            <input
+              type="checkbox"
+              [checked]="task.completed"
+              (change)="toggleTaskCompleted(task.id)"
+            />
+            <span class="custom-checkbox"></span>
+          </label>
+
+          @if (task.editing) {
           <input
-            type="checkbox"
-            [checked]="task.completed"
-            (change)="toggleTaskCompleted(task.id)"
+            class="edit-input"
+            type="text"
+            [value]="task.title"
+            (input)="task.title = $any($event.target).value"
+            (keydown.enter)="saveTask(task.id, task.title)"
+            (keydown.escape)="cancelEditing()"
+            (blur)="saveTask(task.id, task.title)"
+            autofocus
           />
-          <span class="custom-checkbox"></span>
-        </label>
-        <span class="task-title" [class.completed]="task.completed">
-          {{ task.title }}
-        </span>
+          } @else {
+          <span
+            class="task-title"
+            [class.completed]="task.completed"
+            (dblclick)="startEditing(task.id)"
+          >
+            {{ task.title }}
+          </span>
+          }
 
         </div>
 
         <button class="task-delete" (click)="deleteTask(task.id)">🗑️</button>
-
 
       </li>
       }
@@ -51,6 +67,12 @@
     <p>
       Total de tareas: <strong>{{ tasks().length }}</strong>
     </p>
+
+    <pre>
+      <code>
+        {{ tasks() | json }}
+      </code>
+    </pre>
   </footer>
   }
 </section>

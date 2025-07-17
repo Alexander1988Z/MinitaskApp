@@ -41,5 +41,39 @@ export class TaskService {
 
   }
 
+  //************************************************ */
+
+
+  // Método para activar el modo edición
+startEditing(taskId: number) {
+  this._tasks.update(tasks =>
+    tasks.map(task =>
+      task.id === taskId ? { ...task, editing: true } : { ...task, editing: false }
+    )
+  );
+}
+
+// Método para guardar el título editado
+saveEditedTitle(taskId: number, newTitle: string) {
+  const trimmed = newTitle.trim();
+  if (!trimmed) return;
+
+  this._tasks.update(tasks =>
+    tasks.map(task =>
+      task.id === taskId ? { ...task, title: trimmed, editing: false } : task
+    )
+  );
+}
+
+// Método para cancelar la edición
+cancelEditing() {
+  this._tasks.update(tasks =>
+    tasks.map(task => ({ ...task, editing: false }))
+  );
+}
+
+
+
+
 
 }
