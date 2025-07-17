@@ -1,6 +1,6 @@
 <section class="task-container">
   <header class="task-header">
-    <h1 class="task-title">📝 Mis Tareas</h1>
+    <h1 class="task-header-title">📝 Mis Tareas</h1>
 
     <form class="task-input-group" (ngSubmit)="addTaskToList()">
       <label for="taskInput" class="visually-hidden">Nueva tarea</label>
@@ -21,6 +21,9 @@
     <ul class="task-list">
       @for (task of tasks(); track task.id) {
       <li class="task-item" [class.highlight]="task.id === lastAddedTask()?.id">
+
+        <div class="task-leftgroup">
+
         <label class="checkbox-wrapper">
           <input
             type="checkbox"
@@ -33,7 +36,11 @@
           {{ task.title }}
         </span>
 
+        </div>
+
         <button class="task-delete" (click)="deleteTask(task.id)">🗑️</button>
+
+
       </li>
       }
     </ul>

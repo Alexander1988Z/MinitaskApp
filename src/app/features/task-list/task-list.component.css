@@ -8,7 +8,7 @@
   box-sizing: border-box;
 }
 
-/* 📦 Contenedor principal */
+/*********************************************** 📦 Contenedor principal */
 .task-container {
   max-width: 600px;
   margin: 0 auto;
@@ -18,18 +18,19 @@
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
 }
 
-/* 🔠 Encabezado */
+/***************************************************** 🔠 Encabezado */
 .task-header {
   margin-bottom: 1rem;
 }
 
-.task-title {
+.task-header-title {
   font-size: 1.8rem;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
   text-align: center;
 }
 
-/* 🧾 Input + botón */
+
+/**************************************************** 🧾 Input + botón */
 .task-input-group {
   display: flex;
   gap: 0.5rem;
@@ -65,13 +66,7 @@
   background-color: #00c4b4;
 }
 
-/* 👁️ Texto de vista previa */
-.task-preview {
-  font-size: 0.95rem;
-  color: #bbb;
-}
-
-/* 📋 Lista de tareas */
+/*************************************************** 📋 Lista de tareas */
 .task-list {
   list-style: none;
   padding: 0;
@@ -93,7 +88,23 @@
   background-color: #3a3a3a;
 }
 
-/* 📌 Footer */
+.task-leftgroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.task-title {
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.task-title.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/********************************************************* 📌 Footer */
 .task-footer {
   margin-top: 2rem;
   text-align: center;
@@ -101,7 +112,7 @@
   color: #ccc;
 }
 
-/* ♿ Accesibilidad oculta */
+/********************************************** ♿ Accesibilidad oculta */
 .visually-hidden {
   position: absolute;
   left: -9999px;
@@ -111,7 +122,7 @@
   overflow: hidden;
 }
 
-/* 🎯 Efecto para resaltar la tarea recién agregada */
+/*********************** 🎯 Efecto para resaltar la tarea recién agregada */
 .task-item.highlight {
   background-color: #4caf50; /* verde claro */
   animation: fadeOut 2s ease forwards;
@@ -127,12 +138,13 @@
   }
 }
 
-/* 📦 Estilos para el botón de eliminar tarea */
+/**************************** 📦 Estilos para el botón de eliminar tarea */
 
 .task-delete {
   margin-left: 1rem;
   background-color: transparent;
-  border: none;
+  border: solid 1px #ee1f1f;
+  border-radius: 5px;      ;
   cursor: pointer;
   color: #ff6b6b;
   font-size: 1rem;
@@ -143,7 +155,7 @@
   transform: scale(1.2);
 }
 
-/* 📦 Estilos para el checkbox personalizado */
+/***************************** 📦 Estilos para el checkbox personalizado */
 
 .checkbox-wrapper {
   display: inline-flex;
@@ -183,9 +195,4 @@
   border: solid white;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
-}
-
-.task-title.completed {
-  text-decoration: line-through;
-  opacity: 0.6;
 }
