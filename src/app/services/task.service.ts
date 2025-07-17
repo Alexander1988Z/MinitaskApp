@@ -24,4 +24,12 @@ export class TaskService {
     this._tasks.update((current) => [newTask, ...current]);
     return newTask; // Retorna la tarea agregada para poder leer el id y poner efecto visual
   }
+
+  // Método para eliminar una tarea por ID
+  deleteTaskById(taskId: number) {
+    this._tasks.update((current) => current.filter((task) => task.id !== taskId));
+  }
+
+
+
 }

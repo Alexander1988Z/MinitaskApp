@@ -42,4 +42,10 @@ export class TaskListComponent {
       }, 2000);
     }
   }
+
+  // Método para eliminar una tarea
+  deleteTask(taskId: number) {
+    this.taskService.deleteTaskById(taskId);
+  }
+
 }

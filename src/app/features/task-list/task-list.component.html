@@ -22,6 +22,7 @@
       @for (task of tasks(); track task.id) {
       <li class="task-item" [class.highlight]="task.id === lastAddedTask()?.id">
         {{ task.title }}
+        <button class="task-delete" (click)="deleteTask(task.id)">🗑️</button>
       </li>
       }
     </ul>
