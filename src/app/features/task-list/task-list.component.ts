@@ -48,4 +48,9 @@ export class TaskListComponent {
     this.taskService.deleteTaskById(taskId);
   }
 
+  // Método para marcar una tarea como completada
+  toggleTaskCompleted(taskId: number) {
+    this.taskService.toogleCompleted(taskId);
+  }
+
 }

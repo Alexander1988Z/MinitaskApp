@@ -30,6 +30,16 @@ export class TaskService {
     this._tasks.update((current) => current.filter((task) => task.id !== taskId));
   }
 
+  // Método para alternar el estado de completado de una tarea
+  toogleCompleted(taskId: number) {
+    this._tasks.update((current) =>
+      current.map((task) =>
+        task.id === taskId ? { ...task, completed: !task.completed } : task
+      )
+    );
+
+
+  }
 
 
 }
