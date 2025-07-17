@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, Validators, FormControl } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TaskService } from '../../services/task.service';
+import { Task } from '../../models/task.model';
 
 @Component({
   selector: 'app-task-list',
@@ -26,13 +27,19 @@ export class TaskListComponent {
   });
 
   // Signal para almacenar la última tarea agregada
-  lastAddedTask = signal<string | null>(null);
+  lastAddedTask = signal<Task | null>(null);
 
   // Método para agregar una nueva tarea
   addTaskToList() {
-    const task = this.newTaskCtrl.value?.trim();
-    if (task) {
-      this.taskService.addTask(task);
+    const title = this.newTaskCtrl.value?.trim();
+    if (title) {
+      this.taskService.addTask(title);
+      const task: Task = {
+        id: Date.now(), // Genera un ID único basado en el timestamp
+        title: title,
+        completed: false,
+        editing: false, // Inicialmente no está en modo edición
+      };
       this.lastAddedTask.set(task);
       this.newTaskCtrl.reset();
       // Resetea lastAddedTask después de 2 segundos esto es para mostrar un highlight a la última tarea agregada

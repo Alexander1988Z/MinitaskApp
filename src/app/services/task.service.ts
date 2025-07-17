@@ -1,18 +1,26 @@
 import { Injectable } from '@angular/core';
 import { signal } from '@angular/core';
+import { Task } from '../models/task.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TaskService {
   // Signal que mantiene la lista de tareas
-  private readonly _tasks = signal<string[]>([]);
+  private readonly _tasks = signal<Task[]>([]);
 
   // Getter público para acceder a las tareas
   tasks = this._tasks.asReadonly();
 
   // Método para agregar una nueva tarea
-  addTask(task: string) {
-    this._tasks.update((current) => [task, ...current]);
+  addTask(title: string) {
+    const newTask: Task = {
+      id: Date.now(), // Genera un ID único basado en el timestamp
+      title: title.trim(),
+      completed: false,
+      editing: false, // Inicialmente no está en modo edición
+    };
+
+    this._tasks.update((current) => [newTask, ...current]);
   }
 }

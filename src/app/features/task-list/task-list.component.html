@@ -19,9 +19,9 @@
 
   <main>
     <ul class="task-list">
-      @for (task of tasks(); track task) {
-      <li class="task-item" [class.highlight]="task === lastAddedTask()">
-        {{ task }}
+      @for (task of tasks(); track task.id) {
+      <li class="task-item" [class.highlight]="task.id === lastAddedTask()?.id">
+        {{ task.title }}
       </li>
       }
     </ul>
