@@ -25,6 +25,9 @@ export class TaskListComponent {
     validators: [Validators.required],
   });
 
+
+
+
   // Signal para almacenar la última tarea agregada
   lastAddedTask = signal<Task | null>(null);
 

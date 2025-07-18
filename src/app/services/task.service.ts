@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable,effect } from '@angular/core';
 import { signal } from '@angular/core';
 import { Task } from '../models/task.model';
 
@@ -6,11 +6,29 @@ import { Task } from '../models/task.model';
   providedIn: 'root',
 })
 export class TaskService {
+
+  // Clave para almacenar las tareas en el almacenamiento local
+  private readonly STORAGE_KEY = 'my-tasks';
   // Signal que mantiene la lista de tareas
-  private readonly _tasks = signal<Task[]>([]);
+  private readonly _tasks = signal<Task[]>(this.loadTasksFromStorage());
 
   // Getter público para acceder a las tareas
   tasks = this._tasks.asReadonly();
+
+  // Método para cargar las tareas desde el almacenamiento local gracias a un effect
+  constructor() {
+    // Efecto: guarda automáticamente las tareas cada vez que cambian
+    effect(() => {
+      const tasks = this._tasks();
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(tasks));
+    });
+  }
+
+  // Metodo local para Cargar tareas desde localStorage
+  private loadTasksFromStorage(): Task[] {
+    const stored = localStorage.getItem(this.STORAGE_KEY);
+    return stored ? JSON.parse(stored) : [];
+  }
 
   // Método para agregar una nueva tarea
   addTask(title: string) {
