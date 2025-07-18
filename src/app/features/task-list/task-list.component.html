@@ -20,7 +20,12 @@
   <main>
     <ul class="task-list">
       @for (task of tasks(); track task.id) {
-      <li (dblclick)="startEditing(task)" class="task-item" [class.task-item-editing]="task.editing" [class.highlight]="task.id === lastAddedTask()?.id">
+      <li
+        (dblclick)="startEditing(task)"
+        class="task-item"
+        [class.task-item-editing]="task.editing"
+        [class.highlight]="task.id === lastAddedTask()?.id"
+      >
         <div class="task-leftgroup">
           <label class="checkbox-wrapper">
             <input
@@ -43,17 +48,19 @@
             autofocus
           />
           } @else {
-          <span
-            class="task-title"
-            [class.completed]="task.completed"
-
-          >
+          <span class="task-title" [class.completed]="task.completed">
             {{ task.title }}
           </span>
           }
         </div>
 
-        <button class="task-delete" (click)="deleteTask(task.id)" (dblclick)="$event.stopPropagation()">🗑️</button>
+        <button
+          class="task-delete"
+          (click)="deleteTask(task.id)"
+          (dblclick)="$event.stopPropagation()"
+        >
+          🗑️
+        </button>
       </li>
       }
     </ul>
@@ -64,6 +71,7 @@
     <p>
       Total de tareas: <strong>{{ tasks().length }}</strong>
     </p>
+    <button class="clear-btn" (click)="clearAllTasks()">☠️</button>
   </footer>
   }
 </section>

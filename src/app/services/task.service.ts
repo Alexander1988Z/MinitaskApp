@@ -1,4 +1,4 @@
-import { Injectable,effect } from '@angular/core';
+import { Injectable, effect } from '@angular/core';
 import { signal } from '@angular/core';
 import { Task } from '../models/task.model';
 
@@ -6,7 +6,6 @@ import { Task } from '../models/task.model';
   providedIn: 'root',
 })
 export class TaskService {
-
   // Clave para almacenar las tareas en el almacenamiento local
   private readonly STORAGE_KEY = 'my-tasks';
   // Signal que mantiene la lista de tareas
@@ -89,5 +88,9 @@ export class TaskService {
     this._tasks.update((tasks) =>
       tasks.map((task) => ({ ...task, editing: false }))
     );
+  }
+
+  clearTasksService() {
+    this._tasks.set([]);
   }
 }

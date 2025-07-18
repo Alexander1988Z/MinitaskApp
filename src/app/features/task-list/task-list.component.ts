@@ -25,9 +25,6 @@ export class TaskListComponent {
     validators: [Validators.required],
   });
 
-
-
-
   // Signal para almacenar la última tarea agregada
   lastAddedTask = signal<Task | null>(null);
 
@@ -74,5 +71,12 @@ export class TaskListComponent {
   cancelEditing(taskId: number) {
     this.taskService.cancelEditing();
     this.editBuffer.delete(taskId);
+  }
+
+  //*******************************************************************/
+  // Método para limpiar todas las tareas
+  clearAllTasks() {
+    this.taskService.clearTasksService();
+    //this.lastAddedTask.set(null); // Resetea el último agregado
   }
 }
